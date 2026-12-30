@@ -1,0 +1,70 @@
+---
+import Icono from './Icono.astro';
+import { camino, interfaz as ui, t, type Idioma } from '../lib/sitio';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const tx = (v: unknown) => t(v, idioma);
+---
+<section id="camino">
+  <div class="envoltura columna">
+    <div class="cabecera">
+      <h2>{tx(ui.tituloCamino)}</h2>
+      <p>{tx(ui.subCamino)}</p>
+    </div>
+    <ol>
+      {camino.map((c) => (
+        <li>
+          <span class="anio-fuera titulo" aria-hidden="true">{c.anio}</span>
+          <div class="icono"><Icono nombre={c.icono} tam={28} /></div>
+          <div class="tarjeta">
+            <div class="fila"><span class="anio titulo">{c.anio}</span><span class="periodo">{tx(c.periodo)}</span></div>
+            <h3>{c.lugar}</h3>
+            <p class="puesto">{tx(c.puesto)}</p>
+            <p class="desc">{tx(c.texto)}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  section { background: var(--nieve); border-radius: 36px 36px 0 0; }
+  .columna { display: flex; flex-direction: column; gap: 32px; padding-top: 72px; padding-bottom: 80px; }
+  ol { display: flex; flex-direction: column; gap: 16px; }
+  li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; }
+  /* Tramo de línea de este ícono al siguiente */
+  li:not(:last-child)::after {
+    content: ''; position: absolute; left: 22px; top: 38px; width: 4px; height: calc(100% + 16px); background: var(--cielo);
+  }
+  .anio-fuera { display: none; }
+  .icono {
+    position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin-top: 14px; border-radius: 50%; background: var(--marino); color: var(--amarillo);
+  }
+  .icono :global(svg) { width: 24px; height: 24px; }
+  .tarjeta { padding: 18px 20px 20px; border-radius: 24px; background: var(--hielo); }
+  .fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .anio { font-size: 50px; line-height: 1.1; }
+  .periodo { font-size: 14px; font-weight: 700; color: var(--azul); }
+  h3 { font-size: 28px; line-height: 1.25; padding-top: 6px; }
+  .puesto { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .desc { padding-top: 4px; font-size: 15px; line-height: 1.5; color: var(--gris); }
+
+  @media (min-width: 1100px) {
+    section { border-radius: 56px 56px 0 0; }
+    .columna { gap: 64px; padding-top: 104px; padding-bottom: 120px; }
+    ol { gap: 24px; }
+    li { grid-template-columns: 190px 60px minmax(0, 1fr); gap: 28px; align-items: center; }
+    li:not(:last-child)::after { left: 246px; top: 50%; height: calc(100% + 24px); }
+    .anio-fuera { display: block; font-size: 84px; line-height: 1; text-align: right; }
+    .icono { width: 60px; height: 60px; margin: 0; }
+    .icono :global(svg) { width: 28px; height: 28px; }
+    .tarjeta { padding: 26px 32px; border-radius: 28px; }
+    .anio { display: none; }
+    .periodo { font-size: 15px; }
+    h3 { font-size: 36px; line-height: 1.2; padding: 0; }
+    .puesto { font-size: 17px; line-height: normal; }
+    .desc { padding: 0; font-size: 16px; line-height: 1.55; }
+  }
+</style>

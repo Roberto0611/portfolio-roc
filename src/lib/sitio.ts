@@ -33,8 +33,6 @@ const proyecto = z
       ctx.addIssue({ code: 'custom', path: ['texto'], message: 'falta "es" o "en" (obligatorio si no está oculto)' });
     if (p.seccion !== 'oculto' && (p.portada || p.ilustracion) && !p.alt)
       ctx.addIssue({ code: 'custom', path: ['alt'], message: 'falta la descripción de la imagen en es y en' });
-    if (p.color && p.seccion !== 'destacado')
-      ctx.addIssue({ code: 'custom', path: ['color'], message: 'solo se usa en destacados' });
   });
 
 const esquema = z.object({

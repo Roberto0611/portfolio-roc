@@ -1,0 +1,29 @@
+---
+// Portada de un proyecto: imagen, si no ilustración, si no un bloque de color con el nombre.
+import { Image } from 'astro:assets';
+import CoDriver from './ilustraciones/CoDriver.astro';
+import SafeEarth from './ilustraciones/SafeEarth.astro';
+import Havy from './ilustraciones/Havy.astro';
+import Standby from './ilustraciones/Standby.astro';
+import { t, type Idioma, type Proyecto } from '../lib/sitio';
+
+const ilustraciones = { codriver: CoDriver, safeearth: SafeEarth, havy: Havy, standby: Standby };
+
+interface Props { p: Proyecto; idioma: Idioma; sizes: string }
+const { p, idioma, sizes } = Astro.props;
+const alt = t(p.alt, idioma);
+const Ilustracion = p.ilustracion && ilustraciones[p.ilustracion];
+---
+{p.imagen ? <Image src={p.imagen} alt={alt} widths={[400, 800, 1200]} sizes={sizes} />
+  : Ilustracion ? <Ilustracion alt={alt} />
+  : <div class="portada-color" aria-hidden="true"><span>{p.nombre}</span></div>}
+
+<style>
+  /* El tamaño de img y svg lo pone el contenedor .pic de PanelProyecto y TarjetaProyecto. */
+  .portada-color {
+    width: 100%; height: 100%; display: grid; place-items: center; padding: 24px;
+    background: var(--hielo); color: var(--azul);
+    font-family: var(--letra-titulo); font-size: 32px; line-height: 1.1; text-align: center;
+    overflow-wrap: break-word; hyphens: auto;
+  }
+</style>

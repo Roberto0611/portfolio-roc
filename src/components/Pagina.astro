@@ -1,97 +1,23 @@
 ---
-// ponytail: fase 1, todo en un componente y sin estilo final. En la fase 2 se divide en
-// Portada, Habilidades, PanelProyecto, TarjetaProyecto, Vitrina, Camino y Cierre.
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import hero from '../assets/hero.jpg';
-import {
-  perfil, habilidades, camino, interfaz as ui, destacados, tarjetas, vitrina, numeros,
-  t, conNumeros, type Idioma, type Proyecto,
-} from '../lib/sitio';
+import Portada from './Portada.astro';
+import Habilidades from './Habilidades.astro';
+import Proyectos from './Proyectos.astro';
+import Vitrina from './Vitrina.astro';
+import Camino from './Camino.astro';
+import Cierre from './Cierre.astro';
+import { perfil, t, type Idioma } from '../lib/sitio';
 
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
-const tx = (v: unknown) => t(v, idioma);
-const otro = idioma === 'es' ? '/en/' : '/';
-const etiqueta = (p: Proyecto) => [p.lugar && tx(ui.lugares[p.lugar]), tx(p.evento)].filter(Boolean).join(', ');
 ---
-<Base idioma={idioma} titulo={perfil.nombre} descripcion={tx(perfil.presentacion)}>
-  <header>
-    <nav>
-      <a href="#proyectos">{tx(ui.menu.proyectos)}</a>
-      <a href="#logros">{tx(ui.menu.vitrina)}</a>
-      <a href="#camino">{tx(ui.menu.camino)}</a>
-      <a href="#contacto">{tx(ui.menu.contacto)}</a>
-      <a href={otro} hreflang={idioma === 'es' ? 'en' : 'es'} lang={idioma === 'es' ? 'en' : 'es'}>{tx(ui.cambiarIdioma)}</a>
-    </nav>
-  </header>
-
+<Base idioma={idioma} titulo={perfil.nombre} descripcion={t(perfil.presentacion, idioma)}>
+  <Portada idioma={idioma} />
   <main>
-    <section id="portada">
-      <h1>{perfil.nombre}</h1>
-      <Image src={hero} alt={tx(perfil.foto)} width={640} />
-      <p>{tx(perfil.presentacion)}</p>
-      <a href="#proyectos">{tx(ui.verProyectos)}</a>
-      <a href={perfil.github}>GitHub</a>
-      <ul>
-        {perfil.numeros.map((n) => <li><strong>{numeros[n.dato]}</strong> {tx(n.texto)}</li>)}
-      </ul>
-      <a href={`mailto:${perfil.correo}`}>{tx(ui.escribeme)}</a>
-    </section>
-
-    <section id="habilidades">
-      <ul>
-        {habilidades.map((h) => <li data-icono={h.icono}><h3>{tx(h.titulo)}</h3><p>{tx(h.texto)}</p></li>)}
-      </ul>
-    </section>
-
-    <section id="proyectos">
-      <h2>{tx(ui.tituloProyectos)}</h2>
-      <p>{tx(ui.subProyectos)}</p>
-      {[...destacados, ...tarjetas].map((p) => (
-        <article data-seccion={p.seccion} data-color={'color' in p ? p.color : undefined}>
-          {p.imagen ? <Image src={p.imagen} alt={tx(p.alt)} width={480} />
-            : p.ilustracion ? <p role="img" aria-label={tx(p.alt)}>[ilustración: {p.ilustracion}]</p>
-            : <p aria-hidden="true">[portada de color: {p.nombre}]</p>}
-          <p>{etiqueta(p)}</p>
-          <h3>{p.nombre}</h3>
-          <p>{tx(p.texto)}</p>
-          <ul>{p.stack.map((s) => <li>{s}</li>)}</ul>
-          {p.repo && <a href={p.repo}>{tx(ui.verCodigo)}</a>}
-          {p.demo && <a href={p.demo}>{tx(ui.verDemo)}</a>}
-        </article>
-      ))}
-    </section>
-
-    <section id="logros">
-      <h2>{tx(ui.tituloVitrina)}</h2>
-      <p>{conNumeros(tx(ui.subVitrina))}</p>
-      <ol>
-        {vitrina.map((p) => <li data-lugar={p.lugar}><strong>{tx(ui.lugares[p.lugar!])}</strong> {p.nombre}, {tx(p.evento)}</li>)}
-      </ol>
-    </section>
-
-    <section id="camino">
-      <h2>{tx(ui.tituloCamino)}</h2>
-      <p>{tx(ui.subCamino)}</p>
-      <ol>
-        {camino.map((c) => (
-          <li data-icono={c.icono}>
-            <strong>{c.anio}</strong> {tx(c.periodo)}
-            <h3>{c.lugar}</h3>
-            <p>{tx(c.puesto)}</p>
-            <p>{tx(c.texto)}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <Habilidades idioma={idioma} />
+    <Proyectos idioma={idioma} />
+    <Vitrina idioma={idioma} />
+    <Camino idioma={idioma} />
   </main>
-
-  <footer id="contacto">
-    <h2>{tx(ui.cierre)}</h2>
-    <a href={`mailto:${perfil.correo}`}>{perfil.correo}</a>
-    <a href={perfil.linkedin}>LinkedIn</a>
-    <a href={perfil.github}>GitHub</a>
-    <p>{perfil.nombreCompleto}, {perfil.ciudad}</p>
-  </footer>
+  <Cierre idioma={idioma} />
 </Base>

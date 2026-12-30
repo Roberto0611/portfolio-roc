@@ -1,0 +1,55 @@
+---
+import Icono from './Icono.astro';
+import Etiqueta from './Etiqueta.astro';
+import PortadaProyecto from './PortadaProyecto.astro';
+import { interfaz as ui, t, type Idioma, type Proyecto } from '../lib/sitio';
+interface Props { p: Proyecto & { color: string }; idioma: Idioma; invertido: boolean }
+const { p, idioma, invertido } = Astro.props;
+const tx = (v: unknown) => t(v, idioma);
+---
+<article class:list={['panel', `color-${p.color}`, { invertido }]}>
+  <div class="texto">
+    <Etiqueta p={p} idioma={idioma} copa class="etiqueta" />
+    <h3 class:list={{ largo: p.nombre.length > 12 }}>{p.nombre}</h3>
+    <p>{tx(p.texto)}</p>
+    <div class="relleno"></div>
+    {p.stack.length > 0 && <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>}
+    {p.repo && <a class="mas" href={p.repo}>{tx(ui.verCodigo)} <Icono nombre="flecha" tam={20} grosor={2.2} /></a>}
+    {p.demo && <a class="mas" href={p.demo}>{tx(ui.verDemo)} <Icono nombre="flecha" tam={20} grosor={2.2} /></a>}
+  </div>
+  <div class="pic"><PortadaProyecto p={p} idioma={idioma} sizes="(min-width: 1100px) 700px, 100vw" /></div>
+</article>
+
+<style>
+  .panel { --borde: var(--marino); display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; }
+  .color-marino { background: var(--marino); color: #fff; --borde: #454d5f; }
+  .color-cielo { background: var(--cielo); color: var(--marino); }
+  .color-azul { background: var(--azul); color: #fff; --borde: #86a5ec; }
+  .color-amarillo { background: var(--amarillo); color: var(--marino); }
+
+  .pic { order: -1; height: clamp(216px, 40vw, 380px); }
+  .texto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 292px; padding: 22px 22px 18px; }
+  .texto :global(.etiqueta) { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
+  .texto :global(.etiqueta svg) { flex: none; width: 20px; height: 20px; }
+  h3 { font-size: 58px; line-height: 1.05; max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
+  h3.largo { font-size: 40px; }
+  p { font-size: 16px; line-height: 1.5; font-weight: 500; }
+  .relleno { flex: 1; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack li { padding: 5px 11px; border-radius: 99px; border: 1.5px solid var(--borde); font-size: 13px; font-weight: 700; }
+
+  @media (min-width: 1100px) {
+    .panel { flex-direction: row; min-height: 500px; border-radius: 36px; }
+    .panel.invertido { flex-direction: row-reverse; }
+    .pic { order: 0; flex: 1.45; height: auto; position: relative; }
+    .pic > :global(*) { position: absolute; inset: 0; }
+    .texto { flex: 1; min-width: 0; gap: 20px; min-height: 0; padding: 44px; }
+    .texto :global(.etiqueta) { gap: 10px; font-size: 16px; }
+    .texto :global(.etiqueta svg) { width: 22px; height: 22px; }
+    h3 { font-size: min(104px, 8.1vw); line-height: 1.02; }
+    h3.largo { font-size: min(64px, 5vw); }
+    p { max-width: 400px; font-size: 19px; line-height: 1.55; }
+    .stack { gap: 8px; }
+    .stack li { padding: 6px 14px; font-size: 14px; }
+  }
+</style>

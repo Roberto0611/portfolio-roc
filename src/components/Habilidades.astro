@@ -1,0 +1,38 @@
+---
+import Icono from './Icono.astro';
+import { habilidades, t, type Idioma } from '../lib/sitio';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+---
+<div class="fondo">
+  <ul class="envoltura habilidades">
+    {habilidades.map((h) => (
+      <li>
+        <Icono nombre={h.icono} tam={44} grosor={1.7} class="icono" />
+        <h2 class="titulo">{t(h.titulo, idioma)}</h2>
+        <p>{t(h.texto, idioma)}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .fondo { background: var(--nieve); }
+  .habilidades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; padding-top: 56px; }
+  li { display: flex; flex-direction: column; gap: 8px; }
+  /* margin-bottom: en el diseño el ícono va en línea y su renglón suma unos px */
+  li :global(.icono) { width: 36px; height: 36px; margin-bottom: 4px; color: var(--azul); }
+  h2 { font-size: 26px; line-height: 1.1; }
+  p { font-size: 15px; line-height: 1.45; color: var(--gris); }
+
+  @media (min-width: 700px) {
+    .habilidades { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .habilidades { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px; padding-top: 72px; padding-bottom: 40px; }
+    li { gap: 14px; }
+    li :global(.icono) { width: 44px; height: 44px; }
+    h2 { font-size: 34px; }
+    p { font-size: 16px; line-height: 1.5; }
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+// Copa rellena de la vitrina. El color depende del lugar.
+interface Props { color: string; class?: string }
+const { color, class: clase } = Astro.props;
+---
+<svg aria-hidden="true" class={clase} viewBox="0 0 24 24" fill={color} stroke={color} stroke-width="1" stroke-linejoin="round">
+  <path d="M8 3h8v6a4 4 0 0 1-8 0zM11 13h2v4h-2zM8 17h8v4H8z" />
+  <path d="M8 5H4v1.500a4 4 0 0 0 4 4M16 5h4v1.500a4 4 0 0 1-4 4" fill="none" stroke-width="1.6" />
+</svg>

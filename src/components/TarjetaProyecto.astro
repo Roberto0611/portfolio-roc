@@ -1,0 +1,28 @@
+---
+import Icono from './Icono.astro';
+import Etiqueta from './Etiqueta.astro';
+import PortadaProyecto from './PortadaProyecto.astro';
+import { interfaz as ui, t, type Idioma, type Proyecto } from '../lib/sitio';
+interface Props { p: Proyecto; idioma: Idioma }
+const { p, idioma } = Astro.props;
+const tx = (v: unknown) => t(v, idioma);
+---
+<article class="tarjeta">
+  <div class="pic"><PortadaProyecto p={p} idioma={idioma} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" /></div>
+  <div class="texto">
+    <Etiqueta p={p} idioma={idioma} class="etiqueta" />
+    <h3>{p.nombre}</h3>
+    <p>{tx(p.texto)}</p>
+    {p.repo && <a class="mas" href={p.repo}>{tx(ui.verCodigo)} <Icono nombre="flecha" tam={20} grosor={2.2} /></a>}
+    {p.demo && <a class="mas" href={p.demo}>{tx(ui.verDemo)} <Icono nombre="flecha" tam={20} grosor={2.2} /></a>}
+  </div>
+</article>
+
+<style>
+  .tarjeta { display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: #fff; }
+  .pic { aspect-ratio: 8 / 5; }
+  .texto { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; }
+  .texto :global(.etiqueta) { font-size: 14px; font-weight: 700; color: var(--azul); }
+  h3 { font-size: 40px; line-height: 1.1; max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
+  p { font-size: 16px; line-height: 1.55; color: var(--gris); }
+</style>

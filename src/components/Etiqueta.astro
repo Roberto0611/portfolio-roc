@@ -1,0 +1,9 @@
+---
+// "1er lugar, Evento" con copa si hay lugar; si no, solo el evento.
+import Icono from './Icono.astro';
+import { interfaz as ui, t, type Idioma, type Proyecto } from '../lib/sitio';
+interface Props { p: Proyecto; idioma: Idioma; copa?: boolean; class?: string }
+const { p, idioma, copa = false, class: clase } = Astro.props;
+const texto = [p.lugar && t(ui.lugares[p.lugar], idioma), t(p.evento, idioma)].filter(Boolean).join(', ');
+---
+{texto && <p class={clase}>{copa && p.lugar && <Icono nombre="trofeo" tam={22} grosor={2} />}{texto}</p>}
