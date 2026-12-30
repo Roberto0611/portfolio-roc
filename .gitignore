@@ -1,3 +1,25 @@
+# Dependencias y compilación
 node_modules/
 dist/
 .astro/
+
+# Variables de entorno y llaves (nunca al repositorio)
+.env
+.env.*
+!.env.example
+
+# Registros
+npm-debug.log*
+*.log
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Ajustes locales de Claude Code (launch.json sí se sube)
+.claude/settings.local.json
+
+# Carpeta original de capturas de Roberto: se copia a src/assets/proyectos/<id>/ y no se sube tal cual
+/images/
