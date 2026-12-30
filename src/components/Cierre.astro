@@ -10,7 +10,7 @@ const { idioma } = Astro.props;
   <svg class="montes" aria-hidden="true" viewBox="0 40 1280 380" preserveAspectRatio="none"><path d="M0 300 C70 290 120 262 170 240 C215 220 250 196 292 160 C320 135 348 96 382 84 C402 78 416 92 434 108 C465 138 486 170 525 180 C560 188 590 172 622 148 C654 122 676 66 712 52 C736 44 752 66 772 98 C805 150 848 176 900 206 C960 238 1020 250 1085 268 C1150 284 1220 288 1280 294 V420 H0Z" /></svg>
   <svg class="nieve" aria-hidden="true" viewBox="0 0 1280 170" preserveAspectRatio="none"><path d="M0 128 C150 118 260 132 400 112 C520 94 600 58 720 46 C840 34 900 58 1010 48 C1110 38 1180 14 1280 22 V170 H0Z" /></svg>
 
-  <div class="centro">
+  <div class="centro sube">
     <h2>{t(ui.cierre, idioma)}</h2>
     <a class="btn correo" href={`mailto:${perfil.correo}`}><Icono nombre="correo" tam={22} /> {perfil.correo}</a>
   </div>

@@ -7,13 +7,13 @@ const colorCopa = { 1: 'var(--marino)', 2: '#c8d8f5', 3: '#d9a06a' } as const;
 ---
 <section id="logros">
   <div class="envoltura columna">
-    <div class="cabecera">
+    <div class="cabecera sube">
       <h2>{t(ui.tituloVitrina, idioma)}</h2>
       <p>{conNumeros(t(ui.subVitrina, idioma))}</p>
     </div>
     <ul class="premios">
       {vitrina.map((p) => (
-        <li class:list={['premio', { primero: p.lugar === 1 }]}>
+        <li class:list={['premio', 'sube', { primero: p.lugar === 1 }]}>
           <div class="arriba"><Copa color={colorCopa[p.lugar!]} class="copa" /><span>{t(ui.lugares[p.lugar!], idioma)}</span></div>
           <h3>{p.nombre}</h3>
           <p>{t(p.evento, idioma)}</p>
@@ -28,6 +28,8 @@ const colorCopa = { 1: 'var(--marino)', 2: '#c8d8f5', 3: '#d9a06a' } as const;
   .columna { display: flex; flex-direction: column; gap: 32px; padding-top: 80px; padding-bottom: 80px; }
   .cabecera p { color: var(--gris-claro); }
   .premios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .premio { transition: scale .6s var(--suave); }
+  @media (hover: hover) { .premio:hover { scale: 1.03; } }
   .premio { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 22px; background: var(--marino-suave); color: #fff; }
   .premio.primero { background: var(--amarillo); color: var(--marino); }
   .arriba { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }

@@ -7,14 +7,24 @@ const { idioma } = Astro.props;
 ---
 <section id="proyectos">
   <div class="envoltura columna">
-    <div class="cabecera">
+    <div class="cabecera sube">
       <h2>{t(ui.tituloProyectos, idioma)}</h2>
       <p>{t(ui.subProyectos, idioma)}</p>
     </div>
-    {destacados.length > 0 && <div class="paneles">{destacados.map((p, i) => <PanelProyecto p={p} idioma={idioma} invertido={i % 2 === 1} />)}</div>}
+    {destacados.length > 0 && <div class="paneles">{destacados.map((p, i) => <PanelProyecto p={p} idioma={idioma} i={i} />)}</div>}
     {tarjetas.length > 0 && <div class="tarjetas">{tarjetas.map((p) => <TarjetaProyecto p={p} idioma={idioma} />)}</div>}
   </div>
 </section>
+
+<script>
+  // Si un panel es más alto que la ventana, no se apila: así siempre se puede leer completo.
+  const paneles = document.querySelectorAll<HTMLElement>('.panel');
+  const revisar = () =>
+    paneles.forEach((p) => p.classList.toggle('sin-apilar', p.offsetHeight + parseFloat(getComputedStyle(p).top) > innerHeight));
+  revisar();
+  addEventListener('resize', revisar);
+  document.fonts.ready.then(revisar);
+</script>
 
 <style>
   section { background: var(--nieve); }

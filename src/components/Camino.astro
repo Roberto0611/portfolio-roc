@@ -7,13 +7,13 @@ const tx = (v: unknown) => t(v, idioma);
 ---
 <section id="camino">
   <div class="envoltura columna">
-    <div class="cabecera">
+    <div class="cabecera sube">
       <h2>{tx(ui.tituloCamino)}</h2>
       <p>{tx(ui.subCamino)}</p>
     </div>
     <ol>
       {camino.map((c) => (
-        <li>
+        <li class="sube">
           <span class="anio-fuera titulo" aria-hidden="true">{c.anio}</span>
           <div class="icono"><Icono nombre={c.icono} tam={28} /></div>
           <div class="tarjeta">
@@ -37,6 +37,14 @@ const tx = (v: unknown) => t(v, idioma);
   li:not(:last-child)::after {
     content: ''; position: absolute; left: 22px; top: 38px; width: 4px; height: calc(100% + 16px); background: var(--cielo);
   }
+  /* La línea se traza al bajar: cada tramo crece mientras su punto cruza la ventana. */
+  @supports (animation-timeline: view()) {
+    li { view-timeline: --tramo block; }
+    li:not(:last-child)::after {
+      transform-origin: top; animation: trazar linear both; animation-timeline: --tramo; animation-range: entry 30% cover 60%;
+    }
+  }
+  @keyframes trazar { from { transform: scaleY(0); } }
   .anio-fuera { display: none; }
   .icono {
     position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;

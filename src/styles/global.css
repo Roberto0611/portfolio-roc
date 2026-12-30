@@ -20,13 +20,14 @@
   --letra: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
 
   --margen: 20px;
+  --suave: cubic-bezier(.16, 1, .3, 1);
 }
 @media (min-width: 700px) { :root { --margen: 40px; } }
 @media (min-width: 1100px) { :root { --margen: 48px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--marino); -webkit-text-size-adjust: 100%; }
+html { background: var(--marino); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   overflow-x: clip;
@@ -84,3 +85,32 @@ img { max-width: 100%; }
 /* Marco de imagen de proyectos: la imagen o ilustración llena el marco. */
 .pic { overflow: hidden; }
 .pic > img, .pic > svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* --- Transiciones. Nada se mueve solo en bucle: todo responde a la carga, al scroll o al cursor. --- */
+
+/* Carga: desvanecido corto */
+.aparece { animation: aparecer 1s var(--suave) both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(24px); } }
+
+/* Cursor */
+.btn { transition: scale .4s var(--suave); }
+.btn:active { scale: .95; }
+.mas svg { transition: translate .4s var(--suave); }
+.pic > * { transition: scale 1.1s var(--suave); }
+@media (hover: hover) {
+  .btn:hover { scale: 1.05; }
+  .mas:hover svg { translate: 8px 0; }
+  .panel:hover .pic > *, .tarjeta:hover .pic > * { scale: 1.05; }
+}
+
+/* Secciones: entran con un deslizamiento corto al hacer scroll. Sin soporte, se ven quietas. */
+@supports (animation-timeline: view()) {
+  .sube { --distancia: 36px; animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  @media (min-width: 1100px) { .sube { --distancia: 64px; animation-range: entry 0% entry 70%; } }
+}
+@keyframes subir { from { opacity: .1; translate: 0 var(--distancia); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

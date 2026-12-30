@@ -30,22 +30,22 @@ const apellido = palabras.pop();
           <span class="solo-celular">{otro.toUpperCase()}</span><span class="solo-escritorio">{tx(ui.cambiarIdioma)}</span>
         </a>
       </nav>
-      <h1><span>{palabras.join(' ')}</span> <span>{apellido}</span></h1>
-      <a class="redondo titulo" href="#contacto">{tx(ui.escribeme)}</a>
+      <h1><span class="palabra"><span>{palabras.join(' ')}</span></span> <span class="palabra"><span>{apellido}</span></span></h1>
+      <a class="redondo titulo aparece" href="#contacto">{tx(ui.escribeme)}</a>
     </div>
     <svg class="nieve solo-celular" aria-hidden="true" viewBox="0 0 390 160" preserveAspectRatio="none"><path d="M0 14 C60 26 110 24 180 14 C250 4 320 8 390 0 V160 H0Z" /></svg>
     <svg class="nieve solo-escritorio" aria-hidden="true" viewBox="0 0 1280 420" preserveAspectRatio="none"><path d="M0 40 C160 62 330 66 520 44 C680 24 800 22 930 34 C1070 48 1180 30 1280 8 V420 H0Z" /></svg>
   </div>
 
   <div class="intro">
-    <div class="presenta">
+    <div class="presenta aparece">
       <p>{tx(perfil.presentacion)}</p>
       <div class="botones">
         <a class="btn ver" href="#proyectos">{tx(ui.verProyectos)} <Icono nombre="flecha" tam={20} grosor={2.2} class="solo-escritorio" /></a>
         <a class="btn github" href={perfil.github}>GitHub</a>
       </div>
     </div>
-    <ul class="numeros">
+    <ul class="numeros aparece">
       {perfil.numeros.map((n) => (
         <li><span class="titulo">{numeros[n.dato]}</span> {tx(n.texto)}</li>
       ))}
@@ -80,12 +80,16 @@ const apellido = palabras.pop();
     position: relative; display: flex; justify-content: space-between;
     padding: 8px 20px 0; font-size: clamp(12.5px, 3.85vw, 15px); font-weight: 700;
   }
-  nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--marino); text-decoration: none; }
+  nav a { transition: opacity .3s ease; display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--marino); text-decoration: none; }
   .idioma { min-width: 44px; }
 
   h1 { position: relative; padding: 4px 20px 0; line-height: 1.04; white-space: nowrap; text-transform: uppercase; }
-  h1 span { display: block; font-size: calc(.274 * var(--w)); }
-  h1 span + span { font-size: calc(.358 * var(--w)); margin-top: -.04em; }
+  /* Cada palabra sube desde abajo al cargar; la caja la recorta. */
+  .palabra { display: block; overflow: hidden; margin-top: -.08em; padding-top: .08em; font-size: calc(.274 * var(--w)); }
+  .palabra + .palabra { font-size: calc(.358 * var(--w)); margin-top: -.12em; }
+  .palabra > span { display: block; animation: subir-palabra 1.1s var(--suave) both; }
+  .palabra + .palabra > span { animation-delay: .1s; }
+  @keyframes subir-palabra { from { transform: translateY(105%); } }
 
   .redondo {
     position: absolute; right: 14px; bottom: calc(.53 * var(--w));
@@ -127,7 +131,8 @@ const apellido = palabras.pop();
     .contacto { margin-left: auto; }
 
     h1 { position: absolute; left: calc(44 * var(--u)); top: 96px; padding: 0; letter-spacing: -1px; font-size: calc(203 * var(--u)); }
-    h1 span, h1 span + span { display: inline; font-size: inherit; margin: 0; }
+    .palabra, .palabra + .palabra { display: inline-block; vertical-align: top; font-size: inherit; margin-top: -.08em; }
+    .palabra + .palabra > span { animation-delay: 0s; }
 
     .redondo {
       left: calc(580 * var(--u)); top: 392px; right: auto; bottom: auto;
@@ -147,4 +152,33 @@ const apellido = palabras.pop();
     .numeros { position: absolute; left: calc(48 * var(--u)); top: 574px; justify-content: flex-start; gap: 44px; padding: 0; font-size: 15px; }
     .numeros span { font-size: 60px; }
   }
+
+  /* --- Transiciones --- */
+  .presenta { animation-delay: .3s; }
+  .numeros { animation-delay: .45s; }
+  .redondo { animation-delay: .5s; transition: scale .4s var(--suave); }
+  .redondo:active { scale: .95; }
+  @media (hover: hover) {
+    nav a:hover { opacity: .6; }
+    .redondo:hover { scale: 1.08; }
+  }
+  @media (min-width: 1100px) { .redondo { animation-delay: .6s; } }
+
+  /* Al salir la portada: el cielo se aclara, la foto se acerca y la nieve sube. */
+  @supports (animation-timeline: view()) {
+    .cielo { view-timeline: --portada block; animation: aclarar linear both; animation-timeline: --portada; animation-range: exit 0% exit 90%; }
+    .ventana :global(img) { --zoom: 1.14; transform-origin: 45% 60%; }
+    .ventana :global(img), .nieve, .cielo-in h1, .cielo :global(.nube) {
+      animation: salir linear both; animation-timeline: --portada; animation-range: exit 0% exit 100%;
+    }
+    .nieve { --sube: -70px; }
+    @media (min-width: 1100px) {
+      .ventana :global(img) { --zoom: 1.18; transform-origin: center; }
+      .nieve { --sube: -130px; }
+      .cielo-in h1 { --baja: 60px; }
+      .cielo :global(.nube) { --sube: -160px; }
+    }
+  }
+  @keyframes aclarar { to { background-color: var(--cielo-palido); } }
+  @keyframes salir { to { scale: var(--zoom, 1); translate: 0 var(--baja, var(--sube, 0px)); } }
 </style>

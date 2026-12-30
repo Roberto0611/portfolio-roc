@@ -3,11 +3,12 @@ import Icono from './Icono.astro';
 import Etiqueta from './Etiqueta.astro';
 import PortadaProyecto from './PortadaProyecto.astro';
 import { interfaz as ui, t, type Idioma, type Proyecto } from '../lib/sitio';
-interface Props { p: Proyecto & { color: string }; idioma: Idioma; invertido: boolean }
-const { p, idioma, invertido } = Astro.props;
+interface Props { p: Proyecto & { color: string }; idioma: Idioma; i: number }
+const { p, idioma, i } = Astro.props;
+const invertido = i % 2 === 1;
 const tx = (v: unknown) => t(v, idioma);
 ---
-<article class:list={['panel', `color-${p.color}`, { invertido }]}>
+<article class:list={['panel', `color-${p.color}`, { invertido }]} style={`--i: ${Math.min(i, 4)}`}>
   <div class="texto">
     <Etiqueta p={p} idioma={idioma} copa class="etiqueta" />
     <h3 class:list={{ largo: p.nombre.length > 12 }}>{p.nombre}</h3>
@@ -21,6 +22,9 @@ const tx = (v: unknown) => t(v, idioma);
 </article>
 
 <style>
+  /* Apilados: cada panel se queda pegado un poco más abajo que el anterior. Proyectos.astro quita el apilado si el panel no cabe en la ventana. */
+  .panel { position: sticky; top: calc(12px + 12px * var(--i)); }
+  .panel:global(.sin-apilar) { position: static; }
   .panel { --borde: var(--marino); display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; }
   .color-marino { background: var(--marino); color: #fff; --borde: #454d5f; }
   .color-cielo { background: var(--cielo); color: var(--marino); }
@@ -39,7 +43,7 @@ const tx = (v: unknown) => t(v, idioma);
   .stack li { padding: 5px 11px; border-radius: 99px; border: 1.5px solid var(--borde); font-size: 13px; font-weight: 700; }
 
   @media (min-width: 1100px) {
-    .panel { flex-direction: row; min-height: 500px; border-radius: 36px; }
+    .panel { top: calc(32px + 20px * var(--i)); flex-direction: row; min-height: 500px; border-radius: 36px; }
     .panel.invertido { flex-direction: row-reverse; }
     .pic { order: 0; flex: 1.45; height: auto; position: relative; }
     .pic > :global(*) { position: absolute; inset: 0; }

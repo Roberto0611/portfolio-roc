@@ -7,7 +7,7 @@ const { idioma } = Astro.props;
 <div class="fondo">
   <ul class="envoltura habilidades">
     {habilidades.map((h) => (
-      <li>
+      <li class="sube">
         <Icono nombre={h.icono} tam={44} grosor={1.7} class="icono" />
         <h2 class="titulo">{t(h.titulo, idioma)}</h2>
         <p>{t(h.texto, idioma)}</p>
