@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import type { Idioma } from '../lib/sitio';
+
+interface Props { idioma: Idioma; titulo: string; descripcion: string }
+const { idioma, titulo, descripcion } = Astro.props;
+---
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

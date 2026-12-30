@@ -1,0 +1,618 @@
+{
+  "perfil": {
+    "nombre": "Roberto Ochoa",
+    "nombreCompleto": "Roberto Ochoa Cuevas",
+    "correo": "ochoacuevasr@gmail.com",
+    "github": "https://github.com/Roberto0611",
+    "linkedin": "https://www.linkedin.com/in/ochoacuevasroberto/",
+    "ciudad": "Monterrey",
+    "foto": {
+      "es": "Roberto Ochoa sentado en la nieve, con un valle entre nubes detrás",
+      "en": "Roberto Ochoa sitting in the snow, with a valley among clouds behind him"
+    },
+    "presentacion": {
+      "es": "Construyo el backend detrás de buenas ideas. Trabajo en Runa, estudio en el Tec y compito en hackathons.",
+      "en": "I build the backend behind good ideas. I work at Runa, study at Tec de Monterrey and compete in hackathons."
+    },
+    "numeros": [
+      {
+        "dato": "podios",
+        "texto": {
+          "es": "podios",
+          "en": "podiums"
+        }
+      },
+      {
+        "dato": "primeros",
+        "texto": {
+          "es": "primeros lugares",
+          "en": "first places"
+        }
+      },
+      {
+        "dato": "proyectos",
+        "texto": {
+          "es": "proyectos",
+          "en": "projects"
+        }
+      }
+    ]
+  },
+  "habilidades": [
+    {
+      "icono": "servidor",
+      "titulo": "Backend",
+      "texto": {
+        "es": "Laravel, FastAPI, APIs REST",
+        "en": "Laravel, FastAPI, REST APIs"
+      }
+    },
+    {
+      "icono": "nube",
+      "titulo": "Cloud",
+      "texto": {
+        "es": "AWS Certified. EC2, S3, SageMaker",
+        "en": "AWS Certified. EC2, S3, SageMaker"
+      }
+    },
+    {
+      "icono": "chispa",
+      "titulo": {
+        "es": "IA",
+        "en": "AI"
+      },
+      "texto": {
+        "es": "Agentes, tool use, RAG",
+        "en": "Agents, tool use, RAG"
+      }
+    },
+    {
+      "icono": "datos",
+      "titulo": {
+        "es": "Datos",
+        "en": "Data"
+      },
+      "texto": {
+        "es": "PostgreSQL, MySQL, ETL",
+        "en": "PostgreSQL, MySQL, ETL"
+      }
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "caremap",
+      "nombre": "CareMap",
+      "seccion": "destacado",
+      "fecha": "2026-09",
+      "evento": "DataRush 1",
+      "lugar": 1,
+      "texto": {
+        "es": "Mapa de salud pública que dice dónde intervenir primero, código postal por código postal.",
+        "en": "A public health map that shows where to step in first, ZIP code by ZIP code."
+      },
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "React"
+      ],
+      "portada": "portada.jpg",
+      "alt": {
+        "es": "Mapa nacional de vulnerabilidad de CareMap",
+        "en": "CareMap national vulnerability map"
+      },
+      "color": "marino",
+      "repo": "https://github.com/Roberto0611/CareMap"
+    },
+    {
+      "id": "codriver",
+      "nombre": "CoDriver",
+      "seccion": "destacado",
+      "fecha": "2026-09",
+      "evento": "HackMTY 2026",
+      "lugar": 2,
+      "texto": {
+        "es": "Copiloto con IA que le dice a un repartidor qué pedidos le convienen.",
+        "en": "An AI copilot that tells delivery drivers which orders are worth taking."
+      },
+      "stack": [
+        "FastAPI",
+        "Gemini",
+        "ElevenLabs"
+      ],
+      "ilustracion": "codriver",
+      "alt": {
+        "es": "Ilustración: un repartidor en moto elige su ruta",
+        "en": "Illustration: a delivery rider on a motorbike picks a route"
+      },
+      "color": "cielo",
+      "repo": "https://github.com/Roberto0611/CoDriver"
+    },
+    {
+      "id": "safeearth",
+      "nombre": "SafeEarth",
+      "seccion": "destacado",
+      "fecha": "2025-11",
+      "evento": "Hackathon Apocalipsis",
+      "lugar": 1,
+      "texto": {
+        "es": "Simula cómo defender la Tierra de un asteroide, en 2D y 3D.",
+        "en": "Simulates how to defend Earth from an asteroid, in 2D and 3D."
+      },
+      "stack": [
+        "FastAPI",
+        "Laravel",
+        "AWS EC2"
+      ],
+      "ilustracion": "safeearth",
+      "alt": {
+        "es": "Ilustración: un asteroide acercándose a la Tierra",
+        "en": "Illustration: an asteroid approaching Earth"
+      },
+      "color": "azul",
+      "repo": "https://github.com/Roberto0611/hackSaero"
+    },
+    {
+      "id": "havy",
+      "nombre": "HAVY",
+      "seccion": "destacado",
+      "fecha": "2026-04",
+      "evento": "Datathon 2026",
+      "lugar": 1,
+      "texto": {
+        "es": "Asistente por WhatsApp que explica por qué falló tu pago y te ayuda.",
+        "en": "A WhatsApp assistant that explains why your payment failed and helps you fix it."
+      },
+      "stack": [
+        "WhatsApp",
+        "AWS Bedrock",
+        "SQS"
+      ],
+      "ilustracion": "havy",
+      "alt": {
+        "es": "Ilustración: un chat avisa de un pago rechazado y propone solución",
+        "en": "Illustration: a chat flags a declined payment and suggests a fix"
+      },
+      "color": "amarillo",
+      "repo": null
+    },
+    {
+      "id": "standby",
+      "nombre": "Standby",
+      "seccion": "tarjeta",
+      "fecha": "2026-10",
+      "evento": "LA Hacks 2026",
+      "texto": {
+        "es": "Te cancelan el vuelo y un agente en tus lentes busca otro, llama al hotel y reclama tu seguro.",
+        "en": "Your flight gets cancelled and an agent in your glasses finds another, calls the hotel and files your claim."
+      },
+      "stack": [
+        "Claude API",
+        "Python",
+        "Twilio"
+      ],
+      "ilustracion": "standby",
+      "alt": {
+        "es": "Ilustración: un avión y unos lentes inteligentes",
+        "en": "Illustration: a plane and a pair of smart glasses"
+      },
+      "repo": null
+    },
+    {
+      "id": "datarush-drive-cloud",
+      "nombre": "VibeCloud",
+      "seccion": "tarjeta",
+      "fecha": "2025-10",
+      "evento": "DataRush 2025",
+      "texto": {
+        "es": "Predice cuánto costará tu taxi en Nueva York con machine learning.",
+        "en": "Predicts what your New York taxi will cost, using machine learning."
+      },
+      "stack": [
+        "SageMaker",
+        "XGBoost",
+        "Athena"
+      ],
+      "portada": "portada.jpg",
+      "alt": {
+        "es": "Predicción de tarifa sobre un mapa de Nueva York",
+        "en": "Fare prediction over a map of New York"
+      },
+      "repo": "https://github.com/Roberto0611/solucion-VibeCloud"
+    },
+    {
+      "id": "parksync",
+      "nombre": "ParkSync",
+      "seccion": "tarjeta",
+      "fecha": "2026-12",
+      "evento": {
+        "es": "Proyecto escolar de IoT",
+        "en": "IoT school project"
+      },
+      "texto": {
+        "es": "Estacionamiento con sensores, plumas y panel en tiempo real.",
+        "en": "A parking lot with sensors, barriers and a real-time dashboard."
+      },
+      "stack": [
+        "NodeMCU",
+        ".NET",
+        "MySQL"
+      ],
+      "portada": "portada.jpg",
+      "alt": {
+        "es": "Panel del estacionamiento inteligente",
+        "en": "Smart parking lot dashboard"
+      },
+      "repo": "https://github.com/Roberto0611/estacionamiento"
+    },
+    {
+      "id": "sensolab",
+      "nombre": "SensoLab",
+      "seccion": "oculto",
+      "fecha": "2026-09",
+      "evento": {
+        "es": "Reto regional de prototipado",
+        "en": "Regional prototyping challenge"
+      },
+      "lugar": 1,
+      "texto": {
+        "es": "Propuesta tecnológica para SensoLab Solutions, empresa de paneles sensoriales que evalúan productos antes de su lanzamiento: landing optimizada para conversión, plataforma automatizada de registro y sala de comunidad interactiva.",
+        "en": null
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "repo": "https://github.com/Roberto0611/sensolab"
+    },
+    {
+      "id": "hack-the-field",
+      "nombre": "Hack the Field",
+      "seccion": "oculto",
+      "fecha": "2026-06",
+      "evento": "John Deere & Tec",
+      "lugar": 2,
+      "texto": {
+        "es": "Plataforma de eficiencia eléctrica para tractores: dashboard del operador en tiempo real con alertas de Peak Shaving y simulador de terreno.",
+        "en": null
+      },
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite"
+      ],
+      "repo": "https://github.com/Roberto0611/Hackathon_codex"
+    },
+    {
+      "id": "hate-urself",
+      "nombre": "Hate urself",
+      "seccion": "oculto",
+      "fecha": "2026-05",
+      "evento": "Game Jam 2026",
+      "lugar": 2,
+      "texto": {
+        "es": "Colección de microjuegos hecha en un sprint de 48 horas.",
+        "en": null
+      },
+      "stack": [
+        "Unity",
+        "C#"
+      ],
+      "repo": null
+    },
+    {
+      "id": "capital-life",
+      "nombre": "Capital Life",
+      "seccion": "oculto",
+      "fecha": "2026-04",
+      "evento": "SEITC Challenge, Capital One",
+      "texto": {
+        "es": "Plataforma fintech y educativa para la salud financiera familiar: los padres gestionan saldos, crean misiones con recompensa y ponen restricciones de gasto a sus hijos desde un dashboard.",
+        "en": null
+      },
+      "stack": [
+        "Laravel 13",
+        "PHP 8.3",
+        "React 19"
+      ],
+      "repo": null
+    },
+    {
+      "id": "meteorica",
+      "nombre": "Meteórica",
+      "seccion": "oculto",
+      "fecha": "2025-10",
+      "evento": "NASA Space Apps 2025",
+      "texto": {
+        "es": "Plataforma educativa que convierte datos NEO de la NASA en una simulación inmersiva de impactos de meteoritos, con visualización 3D, física atmosférica y defensa planetaria asistida por IA.",
+        "en": null
+      },
+      "stack": [
+        "Laravel 12",
+        "React 19",
+        "TypeScript"
+      ],
+      "repo": "https://github.com/Roberto0611/meteorica-nasa-space-apps",
+      "demo": "https://meteorica.us"
+    },
+    {
+      "id": "map-my-meal",
+      "nombre": "Map My Meal",
+      "seccion": "oculto",
+      "fecha": "2025-10",
+      "evento": "HackMTY 2025",
+      "lugar": 3,
+      "texto": {
+        "es": "API REST que ayuda a estudiantes foráneos a encontrar comida accesible cerca del campus, comparar precios, ver descuentos y obtener planes de comida con IA según su presupuesto.",
+        "en": null
+      },
+      "stack": [
+        "Laravel 12",
+        "PHP 8.2",
+        "JWT"
+      ],
+      "repo": "https://github.com/Roberto0611/hackmty-back"
+    },
+    {
+      "id": "dca-backtester",
+      "nombre": "DCA Backtester",
+      "seccion": "oculto",
+      "fecha": "2026-07",
+      "texto": {
+        "es": "Motor de backtesting en Go que compara invertir cada mes en el S&P 500 (DCA) contra invertir todo de golpe, corriendo miles de simulaciones históricas en paralelo.",
+        "en": null
+      },
+      "stack": [
+        "Go",
+        "net/http",
+        "goroutines / worker pool"
+      ],
+      "repo": "https://github.com/Roberto0611/DCA-Backtester"
+    },
+    {
+      "id": "laravel-quick-crud",
+      "nombre": "laravel-quick-crud",
+      "seccion": "oculto",
+      "fecha": "2025-12",
+      "texto": {
+        "es": "Paquete de Composer (roc0611/laravel-quick-crud) que genera modelos, migraciones, controladores y vistas de Laravel de forma interactiva.",
+        "en": null
+      },
+      "stack": [
+        "PHP",
+        "Laravel",
+        "Composer"
+      ],
+      "repo": "https://github.com/Roberto0611/laravel-quick-crud"
+    },
+    {
+      "id": "chestxray",
+      "nombre": "ChestX-ray",
+      "seccion": "oculto",
+      "fecha": "2024-03",
+      "texto": {
+        "es": "Modelo de deep learning para detectar neumonía en radiografías de tórax, con una web en Flask para probarlo.",
+        "en": null
+      },
+      "stack": [
+        "Python",
+        "TensorFlow / Keras",
+        "OpenCV"
+      ],
+      "repo": "https://github.com/Roberto0611/ChestX-ray"
+    },
+    {
+      "id": "booklio",
+      "nombre": "Booklio",
+      "seccion": "oculto",
+      "fecha": "2025-09",
+      "texto": {
+        "es": "App web para manejar libros: registro, lista personal, marcar como leído y reseñas con calificación.",
+        "en": null
+      },
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Blade"
+      ],
+      "repo": "https://github.com/Roberto0611/Booklio"
+    },
+    {
+      "id": "rpg-cpp",
+      "nombre": "RPG en C++",
+      "seccion": "oculto",
+      "fecha": "2025-12",
+      "texto": {
+        "es": "Juego RPG de consola en C++ con clases para jugador, monstruos y manejo del juego.",
+        "en": null
+      },
+      "stack": [
+        "C++"
+      ],
+      "repo": "https://github.com/Roberto0611/rpg_cpp"
+    },
+    {
+      "id": "kitchensync",
+      "nombre": "KitchenSync",
+      "seccion": "oculto",
+      "fecha": "2023-11",
+      "texto": {
+        "es": "Plataforma web para llevar control de los productos del refrigerador: cantidad, caducidad y recordatorios para evitar desperdicio.",
+        "en": null
+      },
+      "stack": [
+        "PHP",
+        "MySQL",
+        "HTML"
+      ],
+      "repo": "https://github.com/Roberto0611/KitchenSync"
+    },
+    {
+      "id": "letterboxvpn",
+      "nombre": "LetterBoxVPN",
+      "seccion": "oculto",
+      "fecha": "2023-08",
+      "texto": {
+        "es": "Extensión de Chrome que muestra en qué país y servicio de streaming está disponible una película de Letterboxd.",
+        "en": null
+      },
+      "stack": [
+        "JavaScript",
+        "Chrome Extension"
+      ],
+      "repo": "https://github.com/Roberto0611/LetterBoxVPN"
+    }
+  ],
+  "camino": [
+    {
+      "icono": "codigo",
+      "anio": 2023,
+      "periodo": {
+        "es": "2023 a 2025",
+        "en": "2023 to 2025"
+      },
+      "lugar": "Beluga",
+      "puesto": {
+        "es": "Programador Full Stack",
+        "en": "Full Stack Developer"
+      },
+      "texto": {
+        "es": "Sistema de gestión clínica para una veterinaria.",
+        "en": "Clinic management system for a veterinary practice."
+      }
+    },
+    {
+      "icono": "birrete",
+      "anio": 2025,
+      "periodo": {
+        "es": "2025 a hoy",
+        "en": "2025 to now"
+      },
+      "lugar": "Tec de Monterrey",
+      "puesto": {
+        "es": "Ingeniería en Tecnologías Computacionales",
+        "en": "B.S. in Computer Science and Technology"
+      },
+      "texto": {
+        "es": "También hice prácticas de IT en campus.",
+        "en": "I also did an on-campus IT internship."
+      }
+    },
+    {
+      "icono": "chispa",
+      "anio": 2026,
+      "periodo": {
+        "es": "2026",
+        "en": "2026"
+      },
+      "lugar": "Vetsify",
+      "puesto": {
+        "es": "Cofundador",
+        "en": "Cofounder"
+      },
+      "texto": {
+        "es": "Plataforma para clínicas veterinarias con un agente de IA.",
+        "en": "A platform for veterinary clinics with an AI agent."
+      }
+    },
+    {
+      "icono": "maletin",
+      "anio": 2026,
+      "periodo": {
+        "es": "2026 a hoy",
+        "en": "2026 to now"
+      },
+      "lugar": "Runa",
+      "puesto": {
+        "es": "Software Developer Analyst",
+        "en": "Software Developer Analyst"
+      },
+      "texto": {
+        "es": "Integraciones de seguros, automatización y herramientas de nómina.",
+        "en": "Insurance integrations, automation and payroll tools."
+      }
+    }
+  ],
+  "interfaz": {
+    "menu": {
+      "proyectos": {
+        "es": "Proyectos",
+        "en": "Projects"
+      },
+      "vitrina": {
+        "es": "Vitrina",
+        "en": "Awards"
+      },
+      "camino": {
+        "es": "Mi camino",
+        "en": "My path"
+      },
+      "contacto": {
+        "es": "Contacto",
+        "en": "Contact"
+      }
+    },
+    "cambiarIdioma": {
+      "es": "English",
+      "en": "Español"
+    },
+    "verProyectos": {
+      "es": "Ver proyectos",
+      "en": "See projects"
+    },
+    "escribeme": {
+      "es": "Escríbeme",
+      "en": "Email me"
+    },
+    "verCodigo": {
+      "es": "Ver código",
+      "en": "View code"
+    },
+    "verDemo": {
+      "es": "Ver demo",
+      "en": "Live demo"
+    },
+    "tituloProyectos": {
+      "es": "Cosas que he construido",
+      "en": "Things I have built"
+    },
+    "subProyectos": {
+      "es": "Salidas de hackathons, clases y ratos libres.",
+      "en": "From hackathons, classes and free time."
+    },
+    "tituloVitrina": {
+      "es": "Mi vitrina",
+      "en": "My trophy case"
+    },
+    "subVitrina": {
+      "es": "{podios} podios entre hackathons, datathons, una game jam y un reto de prototipado.",
+      "en": "{podios} podiums across hackathons, datathons, a game jam and a prototyping challenge."
+    },
+    "tituloCamino": {
+      "es": "Mi camino",
+      "en": "My path"
+    },
+    "subCamino": {
+      "es": "De una veterinaria a integraciones de seguros.",
+      "en": "From a vet clinic to insurance integrations."
+    },
+    "cierre": {
+      "es": "¿Construimos algo?",
+      "en": "Shall we build something?"
+    },
+    "lugares": {
+      "1": {
+        "es": "1er lugar",
+        "en": "1st place"
+      },
+      "2": {
+        "es": "2do lugar",
+        "en": "2nd place"
+      },
+      "3": {
+        "es": "3er lugar",
+        "en": "3rd place"
+      }
+    }
+  }
+}

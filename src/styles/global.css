@@ -1,0 +1,35 @@
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+
+:root {
+  --marino: #0a1733;
+  --nieve: #f5f8fd;
+  --cielo: #8db8ff;
+  --cielo-claro: #b9d3ff;
+  --hielo: #e1ecff;
+  --monte: #5d8ff0;
+  --azul: #2450b8;
+  --amarillo: #ffd95a;
+  --gris: #4d5a75;
+  --gris-claro: #b3c2e0;
+  --marino-suave: #172a55;
+
+  --letra-titulo: 'Anton', 'Arial Narrow', sans-serif;
+  --letra: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--nieve);
+  color: var(--marino);
+  font-family: var(--letra);
+}
+
+h1, h2, h3 {
+  font-family: var(--letra-titulo);
+  font-weight: 400;
+}
+
+img { max-width: 100%; height: auto; }

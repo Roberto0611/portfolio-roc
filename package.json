@@ -1,0 +1,18 @@
+{
+  "name": "portfolio-roc",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "@fontsource/anton": "^6.0.2",
+    "astro": "^6.4.8"
+  }
+}
