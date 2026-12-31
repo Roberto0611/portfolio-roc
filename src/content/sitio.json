@@ -534,6 +534,14 @@
     }
   ],
   "interfaz": {
+    "titulo": {
+      "es": "Roberto Ochoa · Desarrollador backend",
+      "en": "Roberto Ochoa · Backend developer"
+    },
+    "imagenRedes": {
+      "es": "Foto de Roberto Ochoa en la nieve, dentro de una ventana sobre un cielo azul con nubes",
+      "en": "Photo of Roberto Ochoa in the snow, inside a window over a blue sky with clouds"
+    },
     "menu": {
       "proyectos": {
         "es": "Proyectos",
@@ -612,6 +620,16 @@
       "3": {
         "es": "3er lugar",
         "en": "3rd place"
+      }
+    },
+    "noEncontrado": {
+      "titulo": {
+        "es": "Esta página se perdió entre las nubes",
+        "en": "This page got lost in the clouds"
+      },
+      "volver": {
+        "es": "Volver al inicio",
+        "en": "Back to home"
       }
     }
   }

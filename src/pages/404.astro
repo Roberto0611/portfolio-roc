@@ -1,0 +1,33 @@
+---
+// Una sola 404 para los dos idiomas: CloudFront manda aquí los 403 y 404.
+import Base from '../layouts/Base.astro';
+import Nube from '../components/Nube.astro';
+import { interfaz as ui, t } from '../lib/sitio';
+const nf = ui.noEncontrado;
+---
+<Base idioma="es" titulo={t(nf.titulo, 'es')} descripcion={t(nf.titulo, 'es')} indexar={false}>
+  <main>
+    <Nube class="n1" /><Nube class="n2" />
+    <p class="codigo titulo" aria-hidden="true">404</p>
+    <h1>{t(nf.titulo, 'es')}</h1>
+    <p lang="en" class="en">{t(nf.titulo, 'en')}</p>
+    <div class="botones">
+      <a class="btn" href="/">{t(nf.volver, 'es')}</a>
+      <a class="btn claro" href="/en/" lang="en" hreflang="en">{t(nf.volver, 'en')}</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  main { position: relative; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 48px var(--margen); background: var(--cielo); text-align: center; }
+  main :global(.nube) { position: absolute; z-index: 0; }
+  main :global(.n1) { left: -60px; bottom: 12%; width: min(320px, 50vw); }
+  main :global(.n2) { right: -70px; top: 10%; width: min(280px, 45vw); }
+  main > :not(:global(.nube)) { position: relative; }
+  .codigo { margin: 0; font-size: clamp(120px, 30vw, 260px); line-height: .9; }
+  h1 { max-width: 14ch; font-size: clamp(40px, 7vw, 72px); line-height: 1; }
+  .en { margin: 0; font-size: 17px; opacity: .75; }
+  .botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+  .btn { background: var(--marino); color: #fff; }
+  .claro { background: #fff; color: var(--marino); }
+</style>

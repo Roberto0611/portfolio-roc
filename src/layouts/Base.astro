@@ -1,9 +1,15 @@
 ---
 import '../styles/global.css';
-import type { Idioma } from '../lib/sitio';
+import anton from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import jakarta from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import { interfaz, t, type Idioma } from '../lib/sitio';
 
-interface Props { idioma: Idioma; titulo: string; descripcion: string }
-const { idioma, titulo, descripcion } = Astro.props;
+// indexar = false en la 404: sin canónica, sin hreflang y fuera de buscadores.
+interface Props { idioma: Idioma; titulo: string; descripcion: string; indexar?: boolean }
+const { idioma, titulo, descripcion, indexar = true } = Astro.props;
+const rutas = { es: '/', en: '/en/' } as const;
+const url = (ruta: string) => new URL(ruta, Astro.site).href;
+const imagen = url('/og.jpg');
 ---
 <!doctype html>
 <html lang={idioma}>
@@ -12,6 +18,31 @@ const { idioma, titulo, descripcion } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#8db8ff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={anton} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakarta} as="font" type="font/woff2" crossorigin />
+    {indexar ? (
+      <>
+        <link rel="canonical" href={url(rutas[idioma])} />
+        <link rel="alternate" hreflang="es" href={url(rutas.es)} />
+        <link rel="alternate" hreflang="en" href={url(rutas.en)} />
+        <link rel="alternate" hreflang="x-default" href={url(rutas.es)} />
+        <link rel="sitemap" href="/sitemap.xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={url(rutas[idioma])} />
+        <meta property="og:title" content={titulo} />
+        <meta property="og:description" content={descripcion} />
+        <meta property="og:locale" content={idioma === 'es' ? 'es_MX' : 'en_US'} />
+        <meta property="og:locale:alternate" content={idioma === 'es' ? 'en_US' : 'es_MX'} />
+        <meta property="og:image" content={imagen} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={t(interfaz.imagenRedes, idioma)} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    ) : <meta name="robots" content="noindex" />}
   </head>
   <body>
     <slot />

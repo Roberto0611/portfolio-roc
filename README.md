@@ -73,4 +73,8 @@ El diseño de referencia está en `portfolio-handoff/portfolio-handoff/diseno/`.
 
 ## Publicar
 
+Al compilar para publicar, define `SITIO_URL` con la dirección pública (por ejemplo `SITIO_URL=https://dxxxx.cloudfront.net npm run build`). De ahí salen la canónica, `hreflang`, `sitemap.xml`, `robots.txt` y la imagen para redes; sin ella apuntan a localhost y el build lo avisa.
+
+También se generan solos: `/og.jpg` (imagen para redes, a partir de `src/assets/hero.jpg`), `/apple-touch-icon.png` (desde `public/favicon.svg`) y `/404.html`. El título de la pestaña y los textos de la 404 están en `interfaz` de `sitio.json`.
+
 Pendiente (fase 5): S3 privado con CloudFront delante y despliegue automático con GitHub Actions al hacer `push` a `main`. Los detalles están en el [plan](portfolio-handoff/portfolio-handoff/PLAN.md#publicar-en-aws).

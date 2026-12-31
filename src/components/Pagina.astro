@@ -6,12 +6,12 @@ import Proyectos from './Proyectos.astro';
 import Vitrina from './Vitrina.astro';
 import Camino from './Camino.astro';
 import Cierre from './Cierre.astro';
-import { perfil, t, type Idioma } from '../lib/sitio';
+import { perfil, interfaz, t, type Idioma } from '../lib/sitio';
 
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 ---
-<Base idioma={idioma} titulo={perfil.nombre} descripcion={t(perfil.presentacion, idioma)}>
+<Base idioma={idioma} titulo={t(interfaz.titulo, idioma)} descripcion={t(perfil.presentacion, idioma)}>
   <Portada idioma={idioma} />
   <main>
     <Habilidades idioma={idioma} />
